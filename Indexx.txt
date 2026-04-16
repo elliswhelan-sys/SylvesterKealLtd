@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange | Built for Sylvester Keal Ltd</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a1628;color:#e8f0fb;line-height:1.6;}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;border-bottom:1px solid rgba(255,255,255,0.1);position:sticky;top:0;background:#0a1628;z-index:100;}
+.logo-wrap{display:flex;align-items:center;gap:0.7rem;}
+.logo-box{width:36px;height:36px;border-radius:6px;background:#1d6ff0;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-text{font-size:1.3rem;font-weight:700;color:#fff;letter-spacing:-0.5px;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-tag{font-size:0.75rem;color:rgba(255,255,255,0.45);}
+.nav-cta{background:#1d6ff0;color:#fff;padding:0.5rem 1.4rem;border-radius:6px;font-size:0.875rem;font-weight:600;text-decoration:none;}
+.hero{max-width:860px;margin:0 auto;padding:5.5rem 2rem 4rem;text-align:center;}
+.hero-label{display:inline-block;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#7ab3f5;background:rgba(29,111,240,0.2);padding:0.3rem 1rem;border-radius:20px;margin-bottom:1.5rem;text-transform:uppercase;border:1px solid rgba(29,111,240,0.4);}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;color:#fff;margin-bottom:1.3rem;letter-spacing:-0.03em;}
+.hero h1 span{color:#7ab3f5;}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,0.65);max-width:640px;margin:0 auto 2.5rem;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:#1d6ff0;color:#fff;padding:0.8rem 2rem;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;}
+.btn-secondary{border:1.5px solid rgba(255,255,255,0.3);color:#fff;padding:0.8rem 2rem;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;}
+.roi-banner{background:rgba(29,111,240,0.15);border-top:1px solid rgba(29,111,240,0.3);border-bottom:1px solid rgba(29,111,240,0.3);padding:2.2rem 2rem;}
+.roi-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;text-align:center;}
+.roi-num{font-size:2.4rem;font-weight:700;color:#7ab3f5;line-height:1;}
+.roi-label{font-size:0.82rem;color:rgba(255,255,255,0.6);margin-top:0.35rem;}
+section{padding:4.5rem 2rem;}
+.si{max-width:960px;margin:0 auto;}
+.stag{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;color:#7ab3f5;text-transform:uppercase;margin-bottom:0.6rem;}
+.sh{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff;margin-bottom:0.8rem;letter-spacing:-0.02em;}
+.ss{font-size:0.95rem;color:rgba(255,255,255,0.6);max-width:600px;margin-bottom:2.5rem;}
+.divider{border:none;border-top:1px solid rgba(255,255,255,0.07);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr;}}
+.pain-card{background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.25);border-radius:12px;padding:1.3rem 1.4rem;}
+.pain-card h3{font-size:0.9rem;font-weight:700;color:#fca5a5;margin-bottom:0.4rem;}
+.pain-card p{font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.55;}
+.pain-quote{font-style:italic;color:rgba(255,255,255,0.38);font-size:0.82rem;margin-top:0.6rem;border-left:2px solid rgba(220,38,38,0.4);padding-left:0.7rem;}
+.ps-col h3{font-size:0.95rem;font-weight:700;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid;}
+.ps-col.problem h3{color:#fca5a5;border-color:rgba(252,165,165,0.3);}
+.ps-col.solution h3{color:#86efac;border-color:rgba(134,239,172,0.3);}
+.ps-item{display:flex;align-items:flex-start;gap:0.7rem;margin-bottom:0.85rem;font-size:0.87rem;color:rgba(255,255,255,0.7);line-height:1.5;}
+.ps-icon{width:18px;height:18px;flex-shrink:0;margin-top:2px;}
+.benefit-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:1.4rem 1.5rem;}
+.benefit-card:hover{background:rgba(29,111,240,0.1);border-color:rgba(29,111,240,0.4);}
+.benefit-icon{width:36px;height:36px;background:rgba(29,111,240,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.benefit-card h3{font-size:0.93rem;font-weight:700;color:#fff;margin-bottom:0.4rem;}
+.benefit-card p{font-size:0.84rem;color:rgba(255,255,255,0.58);line-height:1.55;}
+.wheel-detail{width:100%;max-width:680px;min-height:110px;border-radius:12px;padding:1.25rem 1.5rem;border:1.5px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);transition:border-color 0.2s;}
+.wheel-detail h3{font-size:1rem;font-weight:700;margin-bottom:0.4rem;color:#7ab3f5;}
+.wheel-detail p{font-size:0.88rem;line-height:1.6;color:rgba(255,255,255,0.65);margin:0;}
+.wheel-detail ul{margin:0.5rem 0 0 1rem;padding:0;font-size:0.85rem;color:rgba(255,255,255,0.65);line-height:1.7;}
+.calc-wrap{background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.3);border-radius:14px;padding:2.5rem;max-width:720px;}
+.calc-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+.calc-row label{font-size:0.85rem;color:rgba(255,255,255,0.7);min-width:210px;}
+.calc-row input[type=range]{flex:1;min-width:120px;accent-color:#1d6ff0;}
+.calc-val{font-size:0.9rem;font-weight:700;color:#7ab3f5;min-width:70px;text-align:right;}
+.calc-result{background:#1d6ff0;border-radius:10px;padding:1.4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.result-label{font-size:0.72rem;opacity:0.75;margin-bottom:0.2rem;color:#fff;}
+.result-num{font-size:1.5rem;font-weight:700;color:#fff;}
+.highlight-box{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:1rem 1.3rem;margin-top:1.5rem;font-size:0.87rem;color:rgba(255,255,255,0.65);}
+.highlight-box strong{color:#fcd34d;}
+.pricing-card{background:rgba(29,111,240,0.1);border:1.5px solid rgba(29,111,240,0.4);border-radius:14px;padding:2rem 2.5rem;max-width:720px;}
+.pricing-card h3{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:1.4rem;}
+.price-breakdown{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;margin:1.4rem 0 1.2rem;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.86rem;color:rgba(255,255,255,0.7);}
+.price-row:last-of-type{border-bottom:none;}
+.price-val{font-weight:700;color:#7ab3f5;}
+.price-free{font-weight:700;color:#86efac;}
+.price-total{background:#1d6ff0;border-radius:10px;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;}
+.price-total .total-num{font-size:1.5rem;}
+.price-note{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:0.8rem;}
+.pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-bottom:2.5rem;}
+.pillar-card{background:rgba(29,111,240,0.12);border:1px solid rgba(29,111,240,0.3);border-radius:12px;padding:1.2rem 1.4rem;text-align:center;}
+.pillar-num{font-size:1.8rem;font-weight:700;color:#7ab3f5;line-height:1;margin-bottom:0.4rem;}
+.pillar-label{font-size:0.85rem;font-weight:700;color:#fff;margin-bottom:0.3rem;}
+.pillar-sub{font-size:0.78rem;color:rgba(255,255,255,0.5);}
+.testi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:1.4rem 1.5rem;}
+.testi-quote{font-size:0.9rem;color:rgba(255,255,255,0.72);line-height:1.6;font-style:italic;margin-bottom:1rem;}
+.testi-author{font-size:0.8rem;font-weight:700;color:#7ab3f5;}
+.testi-role{font-size:0.78rem;color:rgba(255,255,255,0.4);}
+.stars{color:#f59e0b;font-size:0.85rem;margin-bottom:0.8rem;}
+.cs-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:1.4rem 1.5rem;text-decoration:none;color:inherit;display:block;}
+.cs-card:hover{background:rgba(29,111,240,0.12);border-color:rgba(29,111,240,0.5);}
+.cs-tag{font-size:0.7rem;font-weight:700;letter-spacing:0.07em;color:#7ab3f5;text-transform:uppercase;margin-bottom:0.5rem;}
+.cs-card h3{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:0.5rem;}
+.cs-card p{font-size:0.84rem;color:rgba(255,255,255,0.58);line-height:1.55;margin-bottom:0.9rem;}
+.cs-link{font-size:0.82rem;color:#7ab3f5;font-weight:600;}
+.play-btn{display:inline-flex;align-items:center;gap:0.75rem;background:#1d6ff0;color:#fff;padding:0.9rem 2rem;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;}
+.cta-section{background:linear-gradient(135deg,#0f2d6b 0%,#1d6ff0 100%);text-align:center;}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff;margin-bottom:0.8rem;}
+.cta-section p{color:rgba(255,255,255,0.75);font-size:1rem;margin-bottom:2rem;}
+.btn-white{background:#fff;color:#1d6ff0;padding:0.8rem 2rem;border-radius:8px;font-size:0.95rem;font-weight:700;text-decoration:none;display:inline-block;}
+svg text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-box"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="1" fill="white"/><rect x="7" y="7" width="8" height="8" rx="0.5" fill="#1d6ff0"/><rect x="12" y="7" width="3" height="3" fill="white"/></svg></div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">Prepared for Sylvester Keal Ltd</span>
+    <a href="#cta" class="nav-cta">Book a follow-up</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-label">Service, PPM & Projects Management</span>
+  <h1>One system for all four<br><span>pillars of the business.</span></h1>
+  <p>BigChange gives Craig, Irene, and the Sylvester Keal team a single platform to manage service contracts, PPM, projects, subcontractors, and asset management — all connected to Sage 200 and visible through one customer portal.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">Book the follow-up with Irene</a>
+    <a href="#recording" class="btn-secondary">Watch our call back</a>
+  </div>
+</div>
+
+<div class="roi-banner">
+  <div class="roi-inner">
+    <div><div class="roi-num">12</div><div class="roi-label">Engineers — gas, refrigeration, catering</div></div>
+    <div><div class="roi-num">300–400</div><div class="roi-label">Active service contracts at any time</div></div>
+    <div><div class="roi-num">40+</div><div class="roi-label">Service partners with nationwide coverage</div></div>
+    <div><div class="roi-num">5:1</div><div class="roi-label">Return on every £1 spent</div></div>
+  </div>
+</div>
+
+<!-- FOUR PILLARS -->
+<section>
+  <div class="si">
+    <div class="stag">The four pillars</div>
+    <h2 class="sh">Built for every part of Sylvester Keal</h2>
+    <p class="ss">BigChange is designed to handle all four areas of the business — not just one bolt-on at a time.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card"><div class="pillar-num">01</div><div class="pillar-label">Sales team</div><div class="pillar-sub">BDMs selling cleaning chemicals & disposables</div></div>
+      <div class="pillar-card"><div class="pillar-num">02</div><div class="pillar-label">Projects</div><div class="pillar-sub">Design & install of commercial kitchens & laundry</div></div>
+      <div class="pillar-card"><div class="pillar-num">03</div><div class="pillar-label">Service contracts</div><div class="pillar-sub">300–400 contracts, unlimited callouts, 12 engineers</div></div>
+      <div class="pillar-card"><div class="pillar-num">04</div><div class="pillar-label">Service partners</div><div class="pillar-sub">40+ nationwide subcontractors for group site coverage</div></div>
+    </div>
+
+    <div class="stag">We heard you</div>
+    <h2 class="sh">The problems you told us about</h2>
+    <p class="ss">Here's exactly what came up in your call with Ellis — and how BigChange solves each one.</p>
+    <div class="grid3">
+      <div class="pain-card"><h3>Joblogic couldn't interface with Sage 200</h3><p>You pulled away from Joblogic because they couldn't deliver the Sage 200 Professional integration they promised. BigChange can connect via API endpoints through your Sage partner — Cloud4Solutions can build the custom integration in the format Sage needs.</p><p class="pain-quote">"We were going to go down the road with Joblogic who said, yeah, we interface with Sage 200. And we pulled away because they simply could not interface."</p></div>
+      <div class="pain-card"><h3>Engineers forced to answer all questions even when turned away</h3><p>In your current system, if an engineer arrives and can't access site, they have to answer all 10–20 questions before they can close the job. BigChange lets them close the job as "no access" or "suspended" immediately — no unnecessary form-filling.</p><p class="pain-quote">"If he arrives and for whatever reason they can't see him, he's got to answer all the questions before he can end the task."</p></div>
+      <div class="pain-card"><h3>Job history being copy-pasted between jobs</h3><p>Engineers need to see what was done at a site last time, but currently that information has to be manually copied and pasted across. In BigChange, engineers see the last seven jobs done at any site the moment they open the job on their phone.</p><p class="pain-quote">"We're having to copy and paste it at the moment. Yeah, that's just a nightmare — very time consuming and messy."</p></div>
+      <div class="pain-card"><h3>No single customer portal for service and sales customers</h3><p>Customers who buy cleaning chemicals and also hold service contracts need to log cases, track status, access invoices, and place orders — all in one place. Currently there's no unified portal that covers both relationships.</p><p class="pain-quote">"Ideally one portal where a customer can place their order, pull off invoices and statements — but also log a case for their service contract and see where it's up to."</p></div>
+      <div class="pain-card"><h3>Asset management — kit moves, decommissions, no easy export</h3><p>Multi-site customers move equipment around. Kit gets decommissioned and replaced. BDMs do site surveys on spreadsheets, but updating the asset register manually is slow and error-prone — with no clear way to see what's under warranty vs contract.</p><p class="pain-quote">"We have customers that move kit around because they're multi-site. Kit gets decommissioned. How do we get rid of the legacy stuff and update the new stuff quickly?"</p></div>
+      <div class="pain-card"><h3>No visibility of most/least profitable contracts</h3><p>With 300–400 service contracts running at any time, there's no quick way to see which are the most profitable and which are costing more than they're worth. The data exists but isn't surfaced in a usable way.</p><p class="pain-quote">"If feasible and it's customisable, we'd like to know our top contracts, most profitable contracts, which ones are least profitable."</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHEEL -->
+<section style="background:rgba(255,255,255,0.02);">
+  <div class="si">
+    <div class="stag">The platform</div>
+    <h2 class="sh">Everything connected in one system</h2>
+    <p class="ss">Click any segment to explore what BigChange does in that part of the Sylvester Keal business.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1rem 0 1rem;">
+      <svg id="wheel" viewBox="0 0 420 420" width="340" height="340" style="display:block;cursor:pointer;flex-shrink:0;">
+        <defs><filter id="glow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="rgba(122,179,245,0.6)"/></filter></defs>
+      </svg>
+      <div class="wheel-detail" id="wdetail">
+        <h3 id="wt">Click a segment to explore</h3>
+        <p id="wb">BigChange connects service contracts, PPM, projects, subcontractors, asset management, and Sage 200 in one platform. Select any segment to see what it does for Sylvester Keal.</p>
+      </div>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.3);margin:0;">8 core areas · click to highlight</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FIX -->
+<section>
+  <div class="si">
+    <div class="stag">How BigChange fixes this</div>
+    <h2 class="sh">One platform. All four pillars. Sage 200 connected.</h2>
+    <p class="ss">BigChange replaces Cycle (the Sage bolt-on), eliminates the job history copy-paste, gives engineers a clean mobile experience, and connects to Sage 200 via your partner's custom integration.</p>
+    <div class="grid2">
+      <div class="ps-col problem">
+        <h3>❌ Right now</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Cycle bolt-on — disconnected, messy, not built for purpose</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Engineers forced to complete all questions even on failed site visits</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Job history copy-pasted manually between jobs</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No unified customer portal for service and sales customers</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Asset register updated manually from spreadsheet surveys</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.5)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No contract profitability reporting — flying blind on 300–400 contracts</div>
+      </div>
+      <div class="ps-col solution">
+        <h3>✓ With BigChange</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Purpose-built service, PPM, and projects — all in one platform</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>No access / suspended outcome closes job instantly — no forced questions</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Last 7 jobs at every site visible to engineers on their phone — no copy-paste</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Branded customer portal — log cases, track status, view invoices, request jobs</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Asset surveys update the register on completion — no manual rekeying</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.5)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Contract profitability reports — most profitable, least profitable, by engineer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<section style="background:rgba(255,255,255,0.02);">
+  <div class="si">
+    <div class="stag">Built for your workflow</div>
+    <h2 class="sh">Features that matter most for Sylvester Keal</h2>
+    <p class="ss">Everything we covered in your call with Ellis — here's what BigChange will actually do across service, PPM, projects, and your 40+ partner network.</p>
+    <div class="grid3">
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/></svg></div><h3>Service contracts & PPM — built for purpose</h3><p>Service contracts with unlimited callouts, PPM one-off visits, recurring job patterns — all managed in BigChange. Set a recurrence once and the system schedules the full year automatically. Engineer skills (gas, refrigeration, catering) filter the right person to every job.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Sage 200 integration via API partner</h3><p>BigChange provides full API endpoints. Cloud4Solutions (your Sage partner) can build a custom two-way integration in the exact format Sage 200 Professional requires — including cost centres (sales, service, projects) and nominal codes mapped correctly to your P&L.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Branded customer portal</h3><p>One portal for all customers — log a service case, track job status, download invoices and statements, request new jobs. Fully branded with your logo. Service customers and cleaning/hygiene customers access the same portal, no separate logins.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="#7ab3f5" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#7ab3f5" stroke-width="1.8"/></svg></div><h3>Subcontractor licences — free, £1 per job</h3><p>Your 40+ service partners each get a free subcontractor login. They receive jobs, complete worksheets, and return job cards the same way your own engineers do — no cross-referencing, no chasing. You only pay £1 per completed job.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Asset management — surveys update the register</h3><p>When a BDM does a site survey on their phone, the answers update the asset register automatically — replacing the spreadsheet process. Equipment under warranty, on contract, or decommissioned is tracked per site. Multi-site customers' kit is linked correctly across all locations.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Contract profitability reporting</h3><p>See your most and least profitable contracts at a glance — filtered by job type, engineer, customer, or date range. Job margin reports show planned cost vs actual revenue per job. Favourite views give the service desk team the reports they need with one click.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M16 2v4M8 2v4M3 10h18" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Projects — kitchen installs as group jobs</h3><p>Commercial kitchen and laundry installs managed as group jobs in BigChange — first fix, second fix, electrical, commissioning. Quote imported and linked to the project. Each job card captures labour, parts, and time. Invoice raised from the project with correct cost centre codes for Sage.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>Purchase orders linked to jobs</h3><p>When a wash pump or part needs ordering from a supplier, raise a PO directly from the job in BigChange and attach it. The PO links to the job record — visible to the service desk, the engineer, and exportable to Sage. Quote-to-PO-to-invoice flow all in one thread.</p></div>
+      <div class="benefit-card"><div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="#7ab3f5" stroke-width="1.8"/></svg></div><h3>No-access closure — no forced questions</h3><p>If an engineer arrives and is turned away, they close the job as "no access" or "suspended" in one tap — no mandatory questions, no wasted time. The status is logged, the service desk sees it immediately, and a return visit can be rescheduled from the unscheduled pot.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="recording">
+  <div class="si" style="text-align:center;max-width:700px;">
+    <div class="stag">Your call with Ellis</div>
+    <h2 class="sh">Watch back our full conversation</h2>
+    <p class="ss" style="margin:0 auto 2rem;">Share this with Irene and the service department managers before the follow-up demo. Everything we covered — service desk, PPM, projects, subcontractors, asset management, the customer portal, and Sage 200 integration.</p>
+    <a href="#" class="play-btn" style="opacity:0.5;cursor:default;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+      Recording link coming soon
+    </a>
+    <p style="margin-top:0.9rem;font-size:0.78rem;color:rgba(255,255,255,0.35);">Ellis will share the link via email · Opens in a new tab</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="roi" style="background:rgba(255,255,255,0.02);">
+  <div class="si">
+    <div class="stag">ROI calculator</div>
+    <h2 class="sh">What could BigChange save Sylvester Keal?</h2>
+    <p class="ss">Pre-set to your 12 engineers and 300 service contracts. Adjust to see your estimated return.</p>
+    <div class="calc-wrap">
+      <div class="calc-row"><label>Engineers (own staff)</label><input type="range" min="5" max="30" value="12" id="engineers" step="1" oninput="roiCalc()"><span class="calc-val" id="engOut">12</span></div>
+      <div class="calc-row"><label>Average jobs per engineer per day</label><input type="range" min="2" max="10" value="4" id="jobs" step="1" oninput="roiCalc()"><span class="calc-val" id="jobsOut">4</span></div>
+      <div class="calc-row"><label>Average job value (£)</label><input type="range" min="100" max="2000" value="350" step="50" id="jval" oninput="roiCalc()"><span class="calc-val" id="valOut">£350</span></div>
+      <div class="calc-result">
+        <div><div class="result-label">Extra revenue potential / year</div><div class="result-num" id="rev">£40,572</div></div>
+        <div><div class="result-label">Admin hours saved / year</div><div class="result-num" id="admin">1,500 hrs</div></div>
+        <div><div class="result-label">Estimated ROI</div><div class="result-num">5:1</div></div>
+        <div><div class="result-label">Subcontractor jobs</div><div class="result-num">£1/job ✓</div></div>
+      </div>
+      <div class="highlight-box"><strong>Based on your call:</strong> With 12 engineers, 300–400 service contracts, and 40+ service partners, BigChange's automated PPM scheduling, instant job history access, and no-access closure alone will recover significant time across your service desk and field team every week.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section>
+  <div class="si">
+    <div class="stag">Your quote</div>
+    <h2 class="sh">What BigChange costs for Sylvester Keal</h2>
+    <p class="ss">Based on your call — 12 engineers, 14 service admin users, subcontractor licences free at £1/job. Adjust the sliders to model your scenario.</p>
+    <div class="pricing-card">
+      <h3>Sylvester Keal Ltd — interactive pricing</h3>
+      <div class="calc-row"><label style="color:rgba(255,255,255,0.7);min-width:240px;font-size:0.85rem;">Field engineers (paid, £45/user)</label><input type="range" min="1" max="30" value="12" step="1" id="p-eng" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:#1d6ff0;"><span class="calc-val" id="p-eng-out">12</span></div>
+      <div class="calc-row"><label style="color:rgba(255,255,255,0.7);min-width:240px;font-size:0.85rem;">Back-office / service admin (paid, £45/user)</label><input type="range" min="1" max="20" value="14" step="1" id="p-dir" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:#1d6ff0;"><span class="calc-val" id="p-dir-out">14</span></div>
+      <div class="calc-row"><label style="color:rgba(255,255,255,0.7);min-width:240px;font-size:0.85rem;">Subcontractor jobs / month (£1/job)</label><input type="range" min="0" max="500" value="100" step="10" id="p-sub" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:#1d6ff0;"><span class="calc-val" id="p-sub-out">100 jobs</span></div>
+      <div class="price-breakdown">
+        <div class="price-row"><span id="p-eng-label">12 field engineers @ £45/user</span><span class="price-val" id="p-eng-cost">£540/mo</span></div>
+        <div class="price-row"><span id="p-dir-label">14 back-office / service admin @ £45/user</span><span class="price-val" id="p-dir-cost">£630/mo</span></div>
+        <div class="price-row"><span id="p-sub-label">~100 subcontractor jobs/mo @ £1/job</span><span class="price-val" id="p-sub-cost">£100/mo</span></div>
+        <div class="price-row"><span>Sage 200 integration (via Cloud4Solutions API)</span><span class="price-val">TBC with partner</span></div>
+        <div class="price-row"><span>Vehicle tracking (replaces Ram Tracker)</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Onboarding manager + 24/7 UK support (12 months)</span><span class="price-val">£100/mo</span></div>
+      </div>
+      <div class="price-total"><span>Estimated total (excl. VAT)</span><span class="total-num" id="p-total">~£1,370/mo</span></div>
+      <p class="price-note">List price is £79.95/user — Ellis will work up a commercial proposal ahead of the follow-up with Irene. Sage 200 integration cost to be confirmed with Cloud4Solutions. Prices exclude VAT. Support drops to £0 after month 12.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section style="background:rgba(255,255,255,0.02);">
+  <div class="si">
+    <div class="stag">From the catering & service industry</div>
+    <h2 class="sh">What service and catering businesses say about BigChange</h2>
+    <div class="grid3">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"BigChange transformed our service desk. 300 contracts, multiple engineers with different skill sets — everything is visible, schedulable, and reportable in one place."</p><div class="testi-author">Service Director</div><div class="testi-role">Commercial Catering Services, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The subcontractor licence model meant our partner network could work through our system without the cost of full licences. It transformed our nationwide coverage."</p><div class="testi-author">Operations Manager</div><div class="testi-role">Field Service Business, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The customer portal gave our service customers one place to log cases, see status, and pull invoices. It reduced inbound calls to the service desk by over 30%."</p><div class="testi-author">Managing Director</div><div class="testi-role">Service Contract Business, UK</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section>
+  <div class="si">
+    <div class="stag">Case studies</div>
+    <h2 class="sh">Service & facilities businesses on BigChange</h2>
+    <p class="ss">Businesses running service contracts, PPM, and project installations — just like Sylvester Keal.</p>
+    <div class="grid3">
+      <a href="https://www.bigchange.com/industries/facilities-management-software-crm" target="_blank" class="cs-card"><div class="cs-tag">Facilities & service contracts</div><h3>BigChange for service businesses</h3><p>BigChange handles the full scope of service contract management — PPM scheduling, reactive callouts, subcontractor dispatch, asset tracking, and customer portal — all in one platform.</p><span class="cs-link">Explore service features →</span></a>
+      <a href="https://www.bigchange.com/success-stories" target="_blank" class="cs-card"><div class="cs-tag">Commercial catering & equipment</div><h3>Customer success stories</h3><p>See how service businesses across the UK have replaced bolt-on systems with BigChange — improving engineer utilisation, contract visibility, and customer satisfaction.</p><span class="cs-link">View all case studies →</span></a>
+      <a href="https://www.bigchange.com/features/subcontractor-management" target="_blank" class="cs-card"><div class="cs-tag">Subcontractor management</div><h3>Managing your partner network</h3><p>BigChange's subcontractor module gives your 40+ service partners a free login to receive and complete jobs through your system — at just £1 per completed job.</p><span class="cs-link">Explore subcontractor features →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="cta-section">
+  <div class="si">
+    <h2>Ready for the follow-up with Irene?</h2>
+    <p>Share this page with Irene and the service department managers before the next session. Ellis is ready to do a deeper demo with the full team — including the service desk, projects, and Sage 200 integration discussion.</p>
+    <a href="https://www.bigchange.com/demo" class="btn-white">Book the follow-up demo</a>
+    <p style="margin-top:1.2rem;font-size:0.8rem;color:rgba(255,255,255,0.5);">60–90 day onboarding · 24/7 UK-based support in Leeds · Sage 200 via API partner · Vehicle tracking included</p>
+  </div>
+</section>
+
+<script>
+var SEGS=[
+  {label:"Service & PPM",color:"#1d6ff0",light:"rgba(29,111,240,0.3)",title:"Service contracts & PPM — built for purpose",body:"Service contracts with unlimited callouts, PPM one-off visits, and recurring job patterns all managed in BigChange. Set a recurrence once — the system schedules the full contract automatically. Engineer skills (gas, refrigeration, catering) filter the diary to find the right person for every job.",points:["300–400 contracts managed with recurring job patterns","Skill-based scheduling — gas, refrigeration, catering filtered instantly","No-access closure in one tap — no forced questions","Last 7 site jobs visible to engineer on their phone"]},
+  {label:"Customer portal",color:"#0f9e6e",light:"rgba(15,158,110,0.3)",title:"Branded customer portal — one login for everything",body:"One portal for all customers — log a service case, track job status through every stage, download invoices and statements, request new jobs. Fully branded with your logo. Service customers and cleaning/hygiene customers use the same portal with no separate logins.",points:["Log service cases and track status in real time","Request new jobs directly through the portal","Download invoices, statements, and job cards","Branded with your logo — feels like your own system"]},
+  {label:"Sage 200 integration",color:"#d97706",light:"rgba(217,119,6,0.3)",title:"Sage 200 — integrated via API partner",body:"BigChange provides full API endpoints. Cloud4Solutions can build a custom two-way integration in the exact format Sage 200 Professional requires — including cost centres (sales, service, projects) mapped to the correct P&L nominals. Ellis is confirming the specifics with the technical team.",points:["Full API endpoints provided to Cloud4Solutions","Cost centres: 1101 sales / 1101 service / 1101 projects","Nominal codes mapped correctly to Sage P&L","CSV export as fallback — pre-formatted for Sage import"]},
+  {label:"Subcontractors",color:"#7c3aed",light:"rgba(124,58,237,0.3)",title:"Subcontractor network — free licences, £1/job",body:"Your 40+ service partners each get a free subcontractor login. They receive jobs, complete worksheets, and return job cards exactly the same way your own engineers do — no cross-referencing, no chasing. You only pay £1 per completed job.",points:["Free licence for every service partner","Jobs received and completed via the same app","Job cards return to your system automatically","Subcontractors can't see your pricing or other customers"]},
+  {label:"Asset management",color:"#dc2626",light:"rgba(220,38,38,0.3)",title:"Asset management — surveys update the register",body:"When a BDM does a site survey on their phone, the answers update the asset register automatically. Equipment under warranty, on contract, or decommissioned is tracked per site. Multi-site customers' kit is linked across all locations. Previous survey answers always accessible from the job history.",points:["Site surveys replace the Excel spreadsheet process","Asset register updated automatically on survey completion","Warranty, contract status, and serial numbers per asset","Previous survey answers viewable in job history"]},
+  {label:"Projects",color:"#16a34a",light:"rgba(22,163,74,0.3)",title:"Projects — kitchen installs as group jobs",body:"Commercial kitchen and laundry installs managed as group jobs in BigChange — first fix, second fix, electrical, commissioning. Quote imported and linked to the project. Each job card captures labour, parts, and time. Invoice raised with correct Sage cost centre codes.",points:["Group jobs — first fix, second fix, commissioning","Quote imported and linked to the project record","Labour and parts tracked per visit","Invoice raised with Sage project cost centre codes"]},
+  {label:"Purchase orders",color:"#db2777",light:"rgba(219,39,119,0.3)",title:"Purchase orders — linked to every job",body:"Raise a PO directly from the job in BigChange when a part or wash pump needs ordering. The PO links to the job record — visible to the service desk, the engineer, and exportable to Sage. Quote-to-PO-to-invoice flows as one connected thread per job.",points:["PO raised directly from the job record","Linked to supplier contact and job simultaneously","Exportable to Sage with correct nominal codes","Quote → PO → job → invoice all in one thread"]},
+  {label:"Reporting",color:"#0891b2",light:"rgba(8,145,178,0.3)",title:"Reporting — profitability, assets due, services due",body:"Contract profitability reports show your most and least profitable contracts — filtered by job type, engineer, or customer. Favourite views give the service desk team one-click access to assets due for service next month, open jobs, and uninvoiced work. All filterable and exportable.",points:["Most/least profitable contracts at a glance","Services due next month — favourite view on the service desk","Job margin reports — planned cost vs actual revenue","Engineer performance and utilisation reports"]}
+];
+
+(function(){
+  var cx=210,cy=210,oR=185,iR=70,n=SEGS.length,active=-1;
+  var svg=document.getElementById('wheel'),det=document.getElementById('wdetail'),wt=document.getElementById('wt'),wb=document.getElementById('wb');
+  function xy(a,r){return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  function path(i,exp){
+    var g=0.03,s=(i/n)*2*Math.PI-Math.PI/2+g,e=((i+1)/n)*2*Math.PI-Math.PI/2-g,OR=exp?oR+12:oR,IR=exp?iR-8:iR;
+    var a=xy(s,OR),b=xy(e,OR),c=xy(e,IR),d=xy(s,IR);
+    return'M'+a[0]+' '+a[1]+' A'+OR+' '+OR+' 0 0 1 '+b[0]+' '+b[1]+' L'+c[0]+' '+c[1]+' A'+IR+' '+IR+' 0 0 0 '+d[0]+' '+d[1]+'Z';
+  }
+  function lpos(i){var m=((i+0.5)/n)*2*Math.PI-Math.PI/2,r=(oR+iR)/2+4;return[cx+r*Math.cos(m),cy+r*Math.sin(m)];}
+  function wrap(t,max){var ws=t.split(' '),ls=[],l='';ws.forEach(function(w){if((l+' '+w).trim().length>max&&l){ls.push(l.trim());l=w;}else l=(l+' '+w).trim();});if(l)ls.push(l);return ls;}
+  function el(tag,at){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});return e;}
+  SEGS.forEach(function(seg,i){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.cursor='pointer';
+    var p=el('path',{d:path(i,false),fill:seg.light,stroke:'rgba(255,255,255,0.1)','stroke-width':'1.5'});
+    p.id='s'+i;g.appendChild(p);
+    var lp=lpos(i),lines=wrap(seg.label,10),lh=13,sy=lp[1]-((lines.length-1)*lh)/2;
+    lines.forEach(function(line,li){
+      var t=el('text',{x:lp[0],y:sy+li*lh,'text-anchor':'middle','dominant-baseline':'middle','font-size':'11','font-weight':'700',fill:'#fff'});
+      t.textContent=line;g.appendChild(t);
+    });
+    g.addEventListener('click',function(){
+      if(active===i){
+        active=-1;p.setAttribute('fill',seg.light);p.setAttribute('d',path(i,false));p.removeAttribute('filter');
+        wt.textContent='Click a segment to explore';wt.style.color='#7ab3f5';
+        wb.textContent='BigChange connects service contracts, PPM, projects, subcontractors, asset management, and Sage 200 in one platform. Select any segment to see what it does for Sylvester Keal.';
+        var ul=det.querySelector('ul');if(ul)ul.remove();det.style.borderColor='rgba(255,255,255,0.12)';return;
+      }
+      if(active>=0){var ps=SEGS[active],pp=document.getElementById('s'+active);pp.setAttribute('fill',ps.light);pp.setAttribute('d',path(active,false));pp.removeAttribute('filter');}
+      active=i;p.setAttribute('fill',seg.color);p.setAttribute('d',path(i,true));p.setAttribute('filter','url(#glow)');
+      wt.textContent=seg.title;wt.style.color=seg.color;wb.textContent=seg.body;
+      var oldUl=det.querySelector('ul');if(oldUl)oldUl.remove();
+      var ul=document.createElement('ul');ul.style.cssText='margin:0.5rem 0 0 1rem;padding:0;font-size:0.85rem;color:rgba(255,255,255,0.65);line-height:1.7;';
+      seg.points.forEach(function(pt){var li=document.createElement('li');li.textContent=pt;ul.appendChild(li);});
+      det.appendChild(ul);det.style.borderColor=seg.color;
+    });
+    svg.appendChild(g);
+  });
+  var c=el('circle',{cx:cx,cy:cy,r:iR-6,fill:'#1d6ff0'});svg.appendChild(c);
+  var t1=el('text',{x:cx,y:cy-10,'text-anchor':'middle','font-size':'14','font-weight':'700',fill:'#fff'});t1.textContent='BigChange';svg.appendChild(t1);
+  var t2=el('text',{x:cx,y:cy+9,'text-anchor':'middle','font-size':'10',fill:'rgba(255,255,255,0.55)'});t2.textContent='all-in-one platform';svg.appendChild(t2);
+})();
+
+function roiCalc(){
+  var e=+document.getElementById('engineers').value,j=+document.getElementById('jobs').value,v=+document.getElementById('jval').value;
+  document.getElementById('engOut').textContent=e;
+  document.getElementById('jobsOut').textContent=j;
+  document.getElementById('valOut').textContent='£'+v;
+  document.getElementById('rev').textContent='£'+Math.round(e*j*250*0.092*v).toLocaleString('en-GB');
+  document.getElementById('admin').textContent=Math.round(e*250*2*0.25).toLocaleString('en-GB')+' hrs';
+}
+roiCalc();
+
+function pCalc(){
+  var e=+document.getElementById('p-eng').value,d=+document.getElementById('p-dir').value,s=+document.getElementById('p-sub').value;
+  document.getElementById('p-eng-out').textContent=e;
+  document.getElementById('p-dir-out').textContent=d;
+  document.getElementById('p-sub-out').textContent=s+' jobs';
+  document.getElementById('p-eng-label').textContent=e+' field engineer'+(e!==1?'s':'')+' @ £45/user';
+  document.getElementById('p-dir-label').textContent=d+' back-office / service admin @ £45/user';
+  document.getElementById('p-sub-label').textContent='~'+s+' subcontractor job'+(s!==1?'s':'')+'/mo @ £1/job';
+  var ec=e*45,dc=d*45,tot=ec+dc+s+100;
+  document.getElementById('p-eng-cost').textContent='£'+ec+'/mo';
+  document.getElementById('p-dir-cost').textContent='£'+dc+'/mo';
+  document.getElementById('p-sub-cost').textContent='£'+s+'/mo';
+  document.getElementById('p-total').textContent='~£'+tot.toLocaleString('en-GB')+'/mo';
+}
+pCalc();
+</script>
+</body>
+</html>
